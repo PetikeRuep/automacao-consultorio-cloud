@@ -6,11 +6,38 @@ from app.services.atestado import (
     nome_arquivo_atestado,
     parse_data_atestado,
     parse_dias,
+    parse_texto_atestado,
 )
 
 
 def test_parse_dias_extrai_numero() -> None:
     assert parse_dias("7 a partir de 25/03") == "7"
+
+
+def test_parse_texto_atestado_com_frase_completa() -> None:
+    assert parse_texto_atestado(
+        "Atestado para João Henrique da Silva, 3 dias, CID Z00"
+    ) == {
+        "paciente": "João Henrique da Silva",
+        "dias": "3",
+        "cid": "Z00",
+    }
+
+
+def test_parse_texto_atestado_sem_cid() -> None:
+    assert parse_texto_atestado("Maria Oliveira 5 dias") == {
+        "paciente": "Maria Oliveira",
+        "dias": "5",
+        "cid": "",
+    }
+
+
+def test_parse_texto_atestado_com_cid_decimal() -> None:
+    assert parse_texto_atestado("Gerar atestado médico para Ana Souza por 10 dias CID m54.5") == {
+        "paciente": "Ana Souza",
+        "dias": "10",
+        "cid": "M54.5",
+    }
 
 
 def test_parse_data_atestado_com_ano_curto() -> None:

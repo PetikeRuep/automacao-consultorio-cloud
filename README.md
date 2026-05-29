@@ -19,6 +19,14 @@ Corpo:
 }
 ```
 
+Também é possível enviar uma frase única, pensada para ditado por voz:
+
+```json
+{
+  "texto": "Atestado para João da Silva, 7 dias, CID N20"
+}
+```
+
 O campo `data` é opcional. Se `dias` vier como `7 a partir de 25/03`, a data do atestado será interpretada como `25/03` do ano atual.
 
 ## Rodar localmente
@@ -64,13 +72,18 @@ Authorization: Bearer seu-token
 
 ## Atalho da Siri
 
-Fluxo sugerido:
+Fluxo sugerido para uma única frase:
 
-1. Perguntar texto: `Nome do paciente`
-2. Perguntar texto: `Dias de afastamento`
-3. Perguntar texto: `CID`
-4. Obter conteúdo da URL:
+1. Perguntar texto: `Dite o atestado`
+2. Obter conteúdo da URL:
    - Método: `POST`
    - Corpo: JSON
    - Cabeçalho: `Authorization`
-5. Visualizar arquivo ou abrir folha de compartilhamento
+   - Campo JSON: `texto`
+3. Visualizar arquivo ou abrir folha de compartilhamento
+
+Exemplo de ditado:
+
+```text
+Atestado para João da Silva, 7 dias, CID N20
+```
